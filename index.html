@@ -1,19 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>For Adin ❤️</title>
-</head>
-
-<body>
-    <audio id="mySong" src="./lagu.mp3" loop></audio>
     <style>
         :root {
-            --bg-color: #000;
-            /* Hitam biar estetik atau ganti #fff0f3 kalo mau pink */
+            --bg-color: #000000;
             --text-color: #ff4d6d;
+            --card-bg: rgba(255, 77, 109, 0.08);
+            --card-border: rgba(255, 77, 109, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         body,
@@ -21,9 +22,10 @@
             margin: 0;
             padding: 0;
             overflow-x: hidden;
-            font-family: 'Inter', sans-serif;
-            /* Pake font sans-serif biar modern */
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background-color: var(--bg-color);
+            color: #fff;
+            scroll-behavior: smooth;
         }
 
         /* Layer Opening */
@@ -35,76 +37,31 @@
             align-items: center;
             background: #000;
             z-index: 99;
-            transition: opacity 1s ease, visibility 1s;
+            padding: 20px;
+            transition: opacity 0.8s ease, transform 0.8s ease, visibility 0.8s;
+        }
+
+        #opening.zoom-out {
+            transform: scale(2.5);
+            opacity: 0;
+            visibility: hidden;
         }
 
         .btn-surprise {
-            padding: 20px 40px;
-            font-size: 1.5rem;
+            padding: clamp(16px, 4vw, 22px) clamp(28px, 6vw, 44px);
+            font-size: clamp(1.1rem, 4vw, 1.5rem);
+            font-weight: 700;
             background: var(--text-color);
             color: white;
             border: none;
             border-radius: 50px;
             cursor: pointer;
-            box-shadow: 0 0 20px rgba(255, 77, 109, 0.5);
+            box-shadow: 0 0 25px rgba(255, 77, 109, 0.5);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
-        /* Main Content */
-        .hidden {
-            display: none;
-            opacity: 0;
-        }
-
-        .screen {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            /* Tetap di tengah secara vertikal */
-            align-items: center;
-            /* RATA KIRI */
-            /* Kasih jarak dari kiri */
-            text-align: center;
-            box-sizing: border-box;
-        }
-
-        .big-text {
-            font-size: 5rem;
-            /* UKURAN GEDE BANGET */
-            line-height: 0.9;
-            font-weight: 900;
-            color: var(--text-color);
-            margin: 0;
-            text-transform: uppercase;
-        }
-
-        .sub-text {
-            font-size: 1.2rem;
-            color: #fff;
-            margin-top: 20px;
-        }
-
-        /* Animasi Muncul */
-        .fade-in {
-            opacity: 0;
-            transform: translateX(-50px);
-            /* Muncul dari kiri */
-            transition: all 1s ease-out;
-        }
-
-        .fade-in.appear {
-            opacity: 1;
-            transform: translateX(0);
-        }
-
-        .wa-reply {
-            margin-top: 30px;
-            padding: 15px 30px;
-            background: white;
-            border: none;
-            border-radius: 5px;
-            font-weight: bold;
-            cursor: pointer;
+        .btn-surprise:active {
+            transform: scale(0.95);
         }
 
         /* Layer Transisi */
@@ -116,6 +73,8 @@
             align-items: center;
             background: #000;
             z-index: 100;
+            padding: 20px;
+            text-align: center;
             opacity: 0;
             visibility: hidden;
             transition: all 0.8s ease;
@@ -128,9 +87,9 @@
 
         #transition-text {
             color: white;
-            font-size: 2rem;
+            font-size: clamp(1.3rem, 5vw, 2.2rem);
             font-style: italic;
-            letter-spacing: 5px;
+            letter-spacing: clamp(2px, 1vw, 5px);
             animation: pulse 1.5s infinite;
         }
 
@@ -139,46 +98,191 @@
                 transform: scale(1);
                 opacity: 0.5;
             }
-
             50% {
-                transform: scale(1.1);
+                transform: scale(1.08);
                 opacity: 1;
             }
-
             100% {
                 transform: scale(1);
                 opacity: 0.5;
             }
         }
 
-        /* Biar tombol opening ilang dengan gaya zoom out */
-        #opening.zoom-out {
-            transform: scale(3);
+        /* Main Content */
+        .hidden {
+            display: none;
             opacity: 0;
         }
 
         .hidden-layer {
             display: none;
         }
+
+        #main-content {
+            transition: opacity 0.8s ease;
+        }
+
+        .screen {
+            min-height: 100svh;
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: clamp(24px, 6vw, 48px) clamp(16px, 5vw, 32px);
+        }
+
+        .big-text {
+            font-size: clamp(2.2rem, 8vw, 4.8rem);
+            line-height: 1.05;
+            font-weight: 900;
+            color: var(--text-color);
+            margin: 0;
+            text-transform: uppercase;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .sub-text {
+            font-size: clamp(0.95rem, 3.2vw, 1.25rem);
+            color: #d1d5db;
+            margin-top: clamp(16px, 4vw, 24px);
+            line-height: 1.5;
+            max-width: 600px;
+        }
+
+        /* Timer Container */
+        .timer-wrapper {
+            margin-top: clamp(24px, 5vw, 36px);
+            width: 100%;
+            max-width: 540px;
+        }
+
+        .timer-label {
+            font-size: clamp(0.8rem, 2.5vw, 0.95rem);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #9ca3af;
+            margin-bottom: 12px;
+        }
+
+        .timer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: clamp(8px, 2.5vw, 14px);
+        }
+
+        .timer-box {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: clamp(12px, 3vw, 20px) clamp(6px, 2vw, 12px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .timer-num {
+            font-size: clamp(1.4rem, 5.5vw, 2.5rem);
+            font-weight: 800;
+            color: #ffffff;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.1;
+        }
+
+        .timer-unit {
+            font-size: clamp(0.65rem, 2vw, 0.8rem);
+            color: var(--text-color);
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-top: 6px;
+        }
+
+        /* Animasi Muncul */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+        }
+
+        .fade-in.appear {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .wa-reply {
+            margin-top: clamp(24px, 5vw, 36px);
+            padding: clamp(14px, 3.5vw, 18px) clamp(24px, 6vw, 36px);
+            font-size: clamp(0.95rem, 3vw, 1.1rem);
+            background: #ffffff;
+            color: #000000;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .wa-reply:hover {
+            background: var(--text-color);
+            color: #ffffff;
+        }
+
+        .wa-reply:active {
+            transform: scale(0.95);
+        }
     </style>
+</head>
+
+<body>
+    <audio id="mySong" src="./lagu.mp3" loop></audio>
 
     <div id="opening">
         <button class="btn-surprise" onclick="prosesBuka()">Klik Ini, Din. ❤️</button>
     </div>
-
 
     <div id="transition-layer" class="hidden-layer">
         <h1 id="transition-text">Preparing something...</h1>
     </div>
 
     <div id="main-content" class="hidden">
+        <!-- Screen 1: Hero + Live Timer -->
         <section class="screen">
-            <h1 class="big-text fade-in">Happy<br>2 Months,<br>Adin ❤</h1>
-            <p class="sub-text fade-in">16 Desember 2025 - 16 Februari 2026</p>
+            <h1 class="big-text fade-in">Time With You,<br>Adin ❤</h1>
+            <p class="sub-text fade-in">Sejak 16 Desember 2025 sampai detik ini</p>
+
+            <div class="timer-wrapper fade-in">
+                <div class="timer-label">Sudah berjalan selama</div>
+                <div class="timer-grid">
+                    <div class="timer-box">
+                        <span class="timer-num" id="days">00</span>
+                        <span class="timer-unit">Hari</span>
+                    </div>
+                    <div class="timer-box">
+                        <span class="timer-num" id="hours">00</span>
+                        <span class="timer-unit">Jam</span>
+                    </div>
+                    <div class="timer-box">
+                        <span class="timer-num" id="minutes">00</span>
+                        <span class="timer-unit">Menit</span>
+                    </div>
+                    <div class="timer-box">
+                        <span class="timer-num" id="seconds">00</span>
+                        <span class="timer-unit">Detik</span>
+                    </div>
+                </div>
+            </div>
+            <p class="sub-text fade-in" style="opacity: 0.6; font-size: 0.9rem;">Scroll terus ke bawah...</p>
         </section>
 
         <section class="screen">
-            <h1 class="big-text fade-in">Gak Kerasa<br>Udah 2 Bulan<br>Sama Kamu Sayang ❤</h1>
+            <h1 class="big-text fade-in">Gak Kerasa<br>Udah Sejauh Ini<br>Sama Kamu Sayang ❤</h1>
             <p class="sub-text fade-in">Scroll terus...</p>
         </section>
 
@@ -193,67 +297,85 @@
         </section>
 
         <section class="screen">
-            <h1 class="big-text fade-in">Tiap hari ada aja kejadian unik <br> udah kek rollercoaster tau ga</h1>
+            <h1 class="big-text fade-in">Tiap hari ada aja kejadian unik<br>udah kek rollercoaster tau ga</h1>
             <p class="sub-text fade-in">Scroll terus...</p>
         </section>
 
         <section class="screen">
-            <h1 class="big-text fade-in">Terima kasih udah nerima aku apa adanya ya sayangku Adin❤</h1>
+            <h1 class="big-text fade-in">Terima kasih udah nerima aku apa adanya ya sayangku Adin ❤</h1>
             <p class="sub-text fade-in">Scroll terus...</p>
         </section>
 
         <section class="screen">
-            <h1 class="big-text fade-in">I Love You<br>More Than<br>Before <br>Sayangku <br>NI MADE ADIN GALVANI ❤</h1>
+            <h1 class="big-text fade-in">I Love You<br>More Than Before<br>Sayangku<br>Ni Made Adin Galvani ❤</h1>
             <p class="sub-text fade-in">Wkwk, seriusan.</p>
             <button class="wa-reply fade-in" onclick="balasWA()">Tetep Sayang Sama Aku ya ❤️</button>
         </section>
     </div>
 
     <script>
+        // Tanggal mulai: 16 Desember 2025, 00:00:00 WITA (UTC+8)
+        const startDate = new Date('2025-12-16T00:00:00+08:00').getTime();
+
+        function updateTimer() {
+            const now = new Date().getTime();
+            const diff = Math.max(0, now - startDate);
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').innerText = String(days).padStart(2, '0');
+            document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+            document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+        }
+
+        // Jalankan timer langsung dan update tiap 1 detik
+        updateTimer();
+        setInterval(updateTimer, 1000);
+
         function prosesBuka() {
             const opening = document.getElementById('opening');
             const transLayer = document.getElementById('transition-layer');
             const transText = document.getElementById('transition-text');
             const main = document.getElementById('main-content');
-            const song = document.getElementById('mySong'); // Ambil audio
+            const song = document.getElementById('mySong');
 
-            // --- BAGIAN LAGU ---
-            song.play().catch(error => {
-                console.log("Autoplay dicegah browser, tapi harusnya jalan karena diklik");
+            song.play().catch(() => {
+                console.log("Autoplay dicegah browser.");
             });
 
-            // 1. Tombol Menghilang (Zoom Out)
             opening.classList.add('zoom-out');
 
             setTimeout(() => {
                 opening.style.display = 'none';
 
-                // 2. Munculin Layer Transisi
                 transLayer.classList.remove('hidden-layer');
                 setTimeout(() => transLayer.classList.add('active'), 10);
 
-                // 3. Ganti-ganti teks biar seru
                 setTimeout(() => { transText.innerText = "Are you ready?"; }, 1000);
                 setTimeout(() => { transText.innerText = "Here we go! ❤️"; }, 2000);
 
-                // 4. Buka Konten Utama
                 setTimeout(() => {
                     transLayer.classList.remove('active');
                     setTimeout(() => {
                         transLayer.style.display = 'none';
                         main.classList.remove('hidden');
-                        main.style.opacity = '1';
-                        startObserver(); // Jalankan scroll animation
+                        setTimeout(() => {
+                            main.style.opacity = '1';
+                            startObserver();
+                        }, 20);
                     }, 800);
                 }, 3500);
 
             }, 800);
         }
 
-        // Fungsi startObserver dan balasWA tetep sama kayak kode lo
         function startObserver() {
             const faders = document.querySelectorAll('.fade-in');
-            const options = { threshold: 0.3 };
+            const options = { threshold: 0.2 };
 
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
@@ -267,8 +389,8 @@
         }
 
         function balasWA() {
-            const text = encodeURIComponent("Happy 2 months too! aku sayang kamu juga sayangkuu ❤️");
-            window.location.href = `https://wa.me/089670202495?text=${text}`;
+            const text = encodeURIComponent("Aku sayang kamu juga sayangkuu ❤️");
+            window.location.href = `https://wa.me/6289670202495?text=${text}`;
         }
     </script>
 </body>
