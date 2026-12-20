@@ -4,238 +4,333 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>For Adin ❤️</title>
+    <title>FOR ADIN — ARCHIVE</title>
     <style>
         :root {
-            --bg-color: #000000;
-            --text-color: #ff4d6d;
-            --card-bg: rgba(255, 77, 109, 0.08);
-            --card-border: rgba(255, 77, 109, 0.3);
+            --bg: #080808;
+            --surface: #121212;
+            --border: rgba(255, 255, 255, 0.14);
+            --text: #f5f5f5;
+            --muted: #8a8a8a;
+            --accent: #ffffff;
         }
 
         * {
             box-sizing: border-box;
-        }
-
-        body,
-        html {
             margin: 0;
             padding: 0;
-            overflow-x: hidden;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background-color: var(--bg-color);
-            color: #fff;
-            scroll-behavior: smooth;
         }
 
-        /* Layer Opening */
+        html,
+        body {
+            height: 100%;
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow: hidden;
+        }
+
+        /* Opening Overlay */
         #opening {
             position: fixed;
             inset: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: #000;
-            z-index: 99;
-            padding: 20px;
-            transition: opacity 0.8s ease, transform 0.8s ease, visibility 0.8s;
-        }
-
-        #opening.zoom-out {
-            transform: scale(2.5);
-            opacity: 0;
-            visibility: hidden;
-        }
-
-        .btn-surprise {
-            padding: clamp(16px, 4vw, 22px) clamp(28px, 6vw, 44px);
-            font-size: clamp(1.1rem, 4vw, 1.5rem);
-            font-weight: 700;
-            background: var(--text-color);
-            color: white;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            box-shadow: 0 0 25px rgba(255, 77, 109, 0.5);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .btn-surprise:active {
-            transform: scale(0.95);
-        }
-
-        /* Layer Transisi */
-        #transition-layer {
-            position: fixed;
-            inset: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: #000;
             z-index: 100;
-            padding: 20px;
-            text-align: center;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.8s ease;
-        }
-
-        #transition-layer.active {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        #transition-text {
-            color: white;
-            font-size: clamp(1.3rem, 5vw, 2.2rem);
-            font-style: italic;
-            letter-spacing: clamp(2px, 1vw, 5px);
-            animation: pulse 1.5s infinite;
-        }
-
-        @keyframes pulse {
-            0% {
-                transform: scale(1);
-                opacity: 0.5;
-            }
-            50% {
-                transform: scale(1.08);
-                opacity: 1;
-            }
-            100% {
-                transform: scale(1);
-                opacity: 0.5;
-            }
-        }
-
-        /* Main Content */
-        .hidden {
-            display: none;
-            opacity: 0;
-        }
-
-        .hidden-layer {
-            display: none;
-        }
-
-        #main-content {
-            transition: opacity 0.8s ease;
-        }
-
-        .screen {
-            min-height: 100svh;
-            width: 100%;
-            max-width: 900px;
-            margin: 0 auto;
+            background: var(--bg);
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            text-align: center;
-            padding: clamp(24px, 6vw, 48px) clamp(16px, 5vw, 32px);
+            gap: 20px;
+            padding: 24px;
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.8s;
         }
 
-        .big-text {
-            font-size: clamp(2.2rem, 8vw, 4.8rem);
-            line-height: 1.05;
-            font-weight: 900;
-            color: var(--text-color);
-            margin: 0;
+        #opening.hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .open-kicker {
+            font-size: 0.72rem;
+            letter-spacing: 0.25em;
             text-transform: uppercase;
-            word-wrap: break-word;
-            overflow-wrap: break-word;
+            color: var(--muted);
         }
 
-        .sub-text {
-            font-size: clamp(0.95rem, 3.2vw, 1.25rem);
-            color: #d1d5db;
-            margin-top: clamp(16px, 4vw, 24px);
-            line-height: 1.5;
-            max-width: 600px;
+        .btn-open {
+            background: var(--text);
+            color: var(--bg);
+            border: none;
+            padding: 16px 36px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: transform 0.25s ease, opacity 0.25s ease;
         }
 
-        /* Timer Container */
-        .timer-wrapper {
-            margin-top: clamp(24px, 5vw, 36px);
+        .btn-open:hover {
+            opacity: 0.9;
+        }
+
+        .btn-open:active {
+            transform: scale(0.96);
+        }
+
+        /* Minimal Header Bar */
+        .studio-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px clamp(16px, 4vw, 36px);
+            font-size: 0.72rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--muted);
+            pointer-events: none;
+            mix-blend-mode: difference;
+        }
+
+        .studio-bar .live-dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background: #ff4d6d;
+            border-radius: 50%;
+            margin-right: 8px;
+            vertical-align: middle;
+            animation: blink 1.6s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.2; }
+        }
+
+        /* Snap Scroll Container */
+        #snap-container {
+            height: 100svh;
             width: 100%;
-            max-width: 540px;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
         }
 
-        .timer-label {
-            font-size: clamp(0.8rem, 2.5vw, 0.95rem);
-            letter-spacing: 2px;
+        #snap-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Each Slide */
+        .slide {
+            height: 100svh;
+            width: 100%;
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(64px, 10vh, 96px) clamp(20px, 5vw, 64px) clamp(28px, 6vh, 48px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+        }
+
+        .slide-inner {
+            width: 100%;
+            max-width: 1120px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: clamp(20px, 4vw, 48px);
+            align-items: center;
+        }
+
+        .slide-inner.centered {
+            grid-template-columns: 1fr;
+            text-align: center;
+            justify-items: center;
+            max-width: 780px;
+        }
+
+        @media (min-width: 768px) {
+            .slide-inner.split {
+                grid-template-columns: 1.05fr 0.95fr;
+            }
+            .slide-inner.split.reverse .media-frame {
+                order: -1;
+            }
+        }
+
+        /* Typography */
+        .index-num {
+            font-size: 0.72rem;
+            letter-spacing: 0.24em;
+            color: var(--muted);
             text-transform: uppercase;
-            color: #9ca3af;
             margin-bottom: 12px;
         }
 
-        .timer-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: clamp(8px, 2.5vw, 14px);
+        .headline {
+            font-size: clamp(2rem, 6.2vw, 4.4rem);
+            font-weight: 700;
+            line-height: 0.98;
+            letter-spacing: -0.03em;
+            text-transform: uppercase;
+            color: var(--text);
         }
 
-        .timer-box {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 14px;
-            padding: clamp(12px, 3vw, 20px) clamp(6px, 2vw, 12px);
+        .caption {
+            margin-top: clamp(12px, 2.5vw, 20px);
+            font-size: clamp(0.9rem, 2.2vw, 1.05rem);
+            line-height: 1.6;
+            color: var(--muted);
+            max-width: 480px;
+        }
+
+        /* Timer Grid */
+        .timer-grid {
+            margin-top: clamp(24px, 4vh, 36px);
+            width: 100%;
+            max-width: 560px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            border: 1px solid var(--border);
+        }
+
+        .timer-cell {
+            padding: clamp(14px, 3vw, 24px) 8px;
+            border-right: 1px solid var(--border);
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            backdrop-filter: blur(8px);
+            gap: 6px;
         }
 
-        .timer-num {
-            font-size: clamp(1.4rem, 5.5vw, 2.5rem);
-            font-weight: 800;
-            color: #ffffff;
+        .timer-cell:last-child {
+            border-right: none;
+        }
+
+        .timer-val {
+            font-size: clamp(1.4rem, 5vw, 2.4rem);
+            font-weight: 700;
             font-variant-numeric: tabular-nums;
-            line-height: 1.1;
+            letter-spacing: -0.02em;
+            color: var(--text);
         }
 
-        .timer-unit {
-            font-size: clamp(0.65rem, 2vw, 0.8rem);
-            color: var(--text-color);
+        .timer-key {
+            font-size: clamp(0.6rem, 1.8vw, 0.7rem);
+            letter-spacing: 0.2em;
             text-transform: uppercase;
-            font-weight: 600;
-            letter-spacing: 1px;
-            margin-top: 6px;
+            color: var(--muted);
         }
 
-        /* Animasi Muncul */
-        .fade-in {
+        /* Media Frame (Studio Photo Slot) */
+        .media-frame {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            max-height: 50svh;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (min-width: 768px) {
+            .media-frame {
+                aspect-ratio: 4 / 5;
+                max-height: 68svh;
+            }
+        }
+
+        .media-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: contrast(1.04) saturate(0.92);
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .media-frame:hover img {
+            transform: scale(1.03);
+        }
+
+        .media-placeholder {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--muted);
+            text-align: center;
+            padding: 16px;
+        }
+
+        /* Reveal Animation on Snap */
+        .reveal {
             opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+            transform: translateY(18px);
+            transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .fade-in.appear {
+        .slide.active .reveal {
             opacity: 1;
             transform: translateY(0);
         }
 
-        .wa-reply {
-            margin-top: clamp(24px, 5vw, 36px);
-            padding: clamp(14px, 3.5vw, 18px) clamp(24px, 6vw, 36px);
-            font-size: clamp(0.95rem, 3vw, 1.1rem);
-            background: #ffffff;
-            color: #000000;
-            border: none;
-            border-radius: 50px;
-            font-weight: 700;
+        .slide.active .reveal.delay-1 {
+            transition-delay: 0.12s;
+        }
+
+        .slide.active .reveal.delay-2 {
+            transition-delay: 0.24s;
+        }
+
+        /* Scroll Cue */
+        .scroll-hint {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.65rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--muted);
+            animation: floatY 2s ease-in-out infinite;
+        }
+
+        @keyframes floatY {
+            0%, 100% { transform: translate(-50%, 0); opacity: 0.4; }
+            50% { transform: translate(-50%, 6px); opacity: 1; }
+        }
+
+        /* CTA Button */
+        .btn-wa {
+            margin-top: clamp(24px, 4vh, 36px);
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--text);
+            padding: 14px 32px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
             cursor: pointer;
-            transition: transform 0.2s ease, background 0.2s ease;
+            transition: background 0.25s ease, color 0.25s ease;
         }
 
-        .wa-reply:hover {
-            background: var(--text-color);
-            color: #ffffff;
-        }
-
-        .wa-reply:active {
-            transform: scale(0.95);
+        .btn-wa:hover {
+            background: var(--text);
+            color: var(--bg);
         }
     </style>
 </head>
@@ -243,78 +338,123 @@
 <body>
     <audio id="mySong" src="./lagu.mp3" loop></audio>
 
+    <!-- Opening Gate -->
     <div id="opening">
-        <button class="btn-surprise" onclick="prosesBuka()">Klik Ini, Din. ❤️</button>
+        <span class="open-kicker">Ni Made Adin Galvani — Est. 16.12.2025</span>
+        <button class="btn-open" onclick="openArchive()">Open Archive</button>
     </div>
 
-    <div id="transition-layer" class="hidden-layer">
-        <h1 id="transition-text">Preparing something...</h1>
+    <!-- Minimal Fixed Header -->
+    <div class="studio-bar">
+        <span><i class="live-dot"></i>Time Archive</span>
+        <span id="slide-counter">01 / 06</span>
     </div>
 
-    <div id="main-content" class="hidden">
-        <!-- Screen 1: Hero + Live Timer -->
-        <section class="screen">
-            <h1 class="big-text fade-in">Time With You,<br>Adin ❤</h1>
-            <p class="sub-text fade-in">Sejak 16 Desember 2025 sampai detik ini</p>
+    <!-- Snap Scroll Viewport -->
+    <main id="snap-container">
 
-            <div class="timer-wrapper fade-in">
-                <div class="timer-label">Sudah berjalan selama</div>
-                <div class="timer-grid">
-                    <div class="timer-box">
-                        <span class="timer-num" id="days">00</span>
-                        <span class="timer-unit">Hari</span>
+        <!-- 01: Hero + Live Timer -->
+        <section class="slide" data-index="01">
+            <div class="slide-inner centered">
+                <div class="index-num reveal">01 — Live Counter</div>
+                <h1 class="headline reveal delay-1">Still Counting<br>With You, Adin.</h1>
+                <p class="caption reveal delay-1">Dari 16 Desember 2025 sampai detik ini, waktu tetap jalan buat kita.</p>
+
+                <div class="timer-grid reveal delay-2">
+                    <div class="timer-cell">
+                        <span class="timer-val" id="days">00</span>
+                        <span class="timer-key">Days</span>
                     </div>
-                    <div class="timer-box">
-                        <span class="timer-num" id="hours">00</span>
-                        <span class="timer-unit">Jam</span>
+                    <div class="timer-cell">
+                        <span class="timer-val" id="hours">00</span>
+                        <span class="timer-key">Hours</span>
                     </div>
-                    <div class="timer-box">
-                        <span class="timer-num" id="minutes">00</span>
-                        <span class="timer-unit">Menit</span>
+                    <div class="timer-cell">
+                        <span class="timer-val" id="minutes">00</span>
+                        <span class="timer-key">Mins</span>
                     </div>
-                    <div class="timer-box">
-                        <span class="timer-num" id="seconds">00</span>
-                        <span class="timer-unit">Detik</span>
+                    <div class="timer-cell">
+                        <span class="timer-val" id="seconds">00</span>
+                        <span class="timer-key">Secs</span>
                     </div>
                 </div>
             </div>
-            <p class="sub-text fade-in" style="opacity: 0.6; font-size: 0.9rem;">Scroll terus ke bawah...</p>
+            <div class="scroll-hint">Scroll ↓</div>
         </section>
 
-        <section class="screen">
-            <h1 class="big-text fade-in">Gak Kerasa<br>Udah Sejauh Ini<br>Sama Kamu Sayang ❤</h1>
-            <p class="sub-text fade-in">Scroll terus...</p>
+        <!-- 02: Chapter 1 + Foto 1 -->
+        <section class="slide" data-index="02">
+            <div class="slide-inner split">
+                <div class="text-block">
+                    <div class="index-num reveal">02 — Beginning</div>
+                    <h2 class="headline reveal delay-1">Gak Kerasa<br>Sejauh Ini.</h2>
+                    <p class="caption reveal delay-2">Banyak cerita, tawa, dan hari-hari random yang udah kita lewatin bareng.</p>
+                </div>
+                <div class="media-frame reveal delay-2">
+                    <img src="./foto1.jpg" alt="Foto 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="media-placeholder" style="display:none;">Upload foto1.jpg</div>
+                </div>
+            </div>
         </section>
 
-        <section class="screen">
-            <h1 class="big-text fade-in">Banyak cerita yang udah kita laluin<br>Sayang ❤</h1>
-            <p class="sub-text fade-in">Scroll terus...</p>
+        <!-- 03: Chapter 2 + Foto 2 -->
+        <section class="slide" data-index="03">
+            <div class="slide-inner split reverse">
+                <div class="text-block">
+                    <div class="index-num reveal">03 — Growth</div>
+                    <h2 class="headline reveal delay-1">Terus Tumbuh,<br>Gak Diem.</h2>
+                    <p class="caption reveal delay-2">Senang banget lihat kita sama-sama berkembang dan tetap saling jaga di tiap prosesnya.</p>
+                </div>
+                <div class="media-frame reveal delay-2">
+                    <img src="./foto2.jpg" alt="Foto 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="media-placeholder" style="display:none;">Upload foto2.jpg</div>
+                </div>
+            </div>
         </section>
 
-        <section class="screen">
-            <h1 class="big-text fade-in">Akhirnya kita terus tumbuh dan berkembang ga diem di tempat</h1>
-            <p class="sub-text fade-in">Scroll terus...</p>
+        <!-- 04: Chapter 3 + Foto 3 -->
+        <section class="slide" data-index="04">
+            <div class="slide-inner split">
+                <div class="text-block">
+                    <div class="index-num reveal">04 — Moments</div>
+                    <h2 class="headline reveal delay-1">Rollercoaster<br>Tiap Hari.</h2>
+                    <p class="caption reveal delay-2">Ada aja kejadian unik setiap hari—dari hal kecil sampai rencana besar kita ke depan.</p>
+                </div>
+                <div class="media-frame reveal delay-2">
+                    <img src="./foto3.jpg" alt="Foto 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="media-placeholder" style="display:none;">Upload foto3.jpg</div>
+                </div>
+            </div>
         </section>
 
-        <section class="screen">
-            <h1 class="big-text fade-in">Tiap hari ada aja kejadian unik<br>udah kek rollercoaster tau ga</h1>
-            <p class="sub-text fade-in">Scroll terus...</p>
+        <!-- 05: Chapter 4 + Foto 4 -->
+        <section class="slide" data-index="05">
+            <div class="slide-inner split reverse">
+                <div class="text-block">
+                    <div class="index-num reveal">05 — Gratitude</div>
+                    <h2 class="headline reveal delay-1">Terima Kasih,<br>Sayangku.</h2>
+                    <p class="caption reveal delay-2">Udah mau nerima aku apa adanya dan selalu ada di sampingku sampai hari ini.</p>
+                </div>
+                <div class="media-frame reveal delay-2">
+                    <img src="./foto4.jpg" alt="Foto 4" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="media-placeholder" style="display:none;">Upload foto4.jpg</div>
+                </div>
+            </div>
         </section>
 
-        <section class="screen">
-            <h1 class="big-text fade-in">Terima kasih udah nerima aku apa adanya ya sayangku Adin ❤</h1>
-            <p class="sub-text fade-in">Scroll terus...</p>
+        <!-- 06: Closing + CTA -->
+        <section class="slide" data-index="06">
+            <div class="slide-inner centered">
+                <div class="index-num reveal">06 — Forever</div>
+                <h2 class="headline reveal delay-1">I Love You<br>More Than Before,<br>Ni Made Adin Galvani.</h2>
+                <p class="caption reveal delay-2">Wkwk, seriusan. Tetep sayang sama aku ya.</p>
+                <button class="btn-wa reveal delay-2" onclick="balasWA()">Reply on WhatsApp →</button>
+            </div>
         </section>
 
-        <section class="screen">
-            <h1 class="big-text fade-in">I Love You<br>More Than Before<br>Sayangku<br>Ni Made Adin Galvani ❤</h1>
-            <p class="sub-text fade-in">Wkwk, seriusan.</p>
-            <button class="wa-reply fade-in" onclick="balasWA()">Tetep Sayang Sama Aku ya ❤️</button>
-        </section>
-    </div>
+    </main>
 
     <script>
-        // Tanggal mulai: 16 Desember 2025, 00:00:00 WITA (UTC+8)
         const startDate = new Date('2025-12-16T00:00:00+08:00').getTime();
 
         function updateTimer() {
@@ -326,66 +466,35 @@
             const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
             const seconds = Math.floor((diff % (1000 * 60)) / 1000);
 
-            document.getElementById('days').innerText = String(days).padStart(2, '0');
-            document.getElementById('hours').innerText = String(hours).padStart(2, '0');
-            document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
-            document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
         }
 
-        // Jalankan timer langsung dan update tiap 1 detik
         updateTimer();
         setInterval(updateTimer, 1000);
 
-        function prosesBuka() {
-            const opening = document.getElementById('opening');
-            const transLayer = document.getElementById('transition-layer');
-            const transText = document.getElementById('transition-text');
-            const main = document.getElementById('main-content');
-            const song = document.getElementById('mySong');
+        const slides = document.querySelectorAll('.slide');
+        const counter = document.getElementById('slide-counter');
 
-            song.play().catch(() => {
-                console.log("Autoplay dicegah browser.");
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    const idx = entry.target.getAttribute('data-index');
+                    if (idx) counter.textContent = `${idx} / 06`;
+                }
             });
+        }, { threshold: 0.55 });
 
-            opening.classList.add('zoom-out');
+        slides.forEach((s) => observer.observe(s));
 
-            setTimeout(() => {
-                opening.style.display = 'none';
-
-                transLayer.classList.remove('hidden-layer');
-                setTimeout(() => transLayer.classList.add('active'), 10);
-
-                setTimeout(() => { transText.innerText = "Are you ready?"; }, 1000);
-                setTimeout(() => { transText.innerText = "Here we go! ❤️"; }, 2000);
-
-                setTimeout(() => {
-                    transLayer.classList.remove('active');
-                    setTimeout(() => {
-                        transLayer.style.display = 'none';
-                        main.classList.remove('hidden');
-                        setTimeout(() => {
-                            main.style.opacity = '1';
-                            startObserver();
-                        }, 20);
-                    }, 800);
-                }, 3500);
-
-            }, 800);
-        }
-
-        function startObserver() {
-            const faders = document.querySelectorAll('.fade-in');
-            const options = { threshold: 0.2 };
-
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('appear');
-                    }
-                });
-            }, options);
-
-            faders.forEach(fader => observer.observe(fader));
+        function openArchive() {
+            const song = document.getElementById('mySong');
+            song.play().catch(() => {});
+            document.getElementById('opening').classList.add('hide');
+            slides[0].classList.add('active');
         }
 
         function balasWA() {
