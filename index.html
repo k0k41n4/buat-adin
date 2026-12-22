@@ -7,11 +7,12 @@
     <title>FOR ADIN — ARCHIVE</title>
     <style>
         :root {
-            --bg: #080808;
-            --surface: #121212;
-            --border: rgba(255, 255, 255, 0.14);
+            --bg: #070707;
+            --surface: #0f0f0f;
+            --border: rgba(255, 255, 255, 0.12);
             --text: #f5f5f5;
-            --muted: #8a8a8a;
+            --muted: #8e8e8e;
+            --accent: #ff4d6d;
         }
 
         * {
@@ -40,8 +41,9 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            gap: 20px;
+            gap: 22px;
             padding: 24px;
+            text-align: center;
             transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.8s;
         }
 
@@ -53,7 +55,7 @@
 
         .open-kicker {
             font-size: 0.72rem;
-            letter-spacing: 0.25em;
+            letter-spacing: 0.28em;
             text-transform: uppercase;
             color: var(--muted);
         }
@@ -62,10 +64,10 @@
             background: var(--text);
             color: var(--bg);
             border: none;
-            padding: 16px 36px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            letter-spacing: 0.15em;
+            padding: 16px 38px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
             text-transform: uppercase;
             cursor: pointer;
             transition: transform 0.25s ease, opacity 0.25s ease;
@@ -79,7 +81,7 @@
             transform: scale(0.96);
         }
 
-        /* Minimal Header Bar */
+        /* Minimal Fixed Header */
         .studio-bar {
             position: fixed;
             top: 0;
@@ -90,19 +92,25 @@
             justify-content: space-between;
             align-items: center;
             padding: 16px clamp(16px, 4vw, 36px);
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             letter-spacing: 0.2em;
             text-transform: uppercase;
             color: var(--muted);
             pointer-events: none;
-            mix-blend-mode: difference;
         }
 
-        .studio-bar .live-dot {
+        .studio-bar-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            pointer-events: auto;
+        }
+
+        .live-dot {
             display: inline-block;
             width: 6px;
             height: 6px;
-            background: #ff4d6d;
+            background: var(--accent);
             border-radius: 50%;
             margin-right: 8px;
             vertical-align: middle;
@@ -111,7 +119,23 @@
 
         @keyframes blink {
             0%, 100% { opacity: 1; }
-            50% { opacity: 0.2; }
+            50% { opacity: 0.25; }
+        }
+
+        .audio-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 5px 10px;
+            font-size: 0.65rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .audio-btn:hover {
+            border-color: var(--text);
         }
 
         /* Snap Scroll Container */
@@ -137,7 +161,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: clamp(64px, 10vh, 96px) clamp(20px, 5vw, 64px) clamp(28px, 6vh, 48px);
+            padding: clamp(64px, 9vh, 92px) clamp(18px, 5vw, 64px) clamp(24px, 5vh, 42px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
             position: relative;
         }
@@ -147,7 +171,7 @@
             max-width: 1120px;
             display: grid;
             grid-template-columns: 1fr;
-            gap: clamp(20px, 4vw, 48px);
+            gap: clamp(18px, 3.5vw, 48px);
             align-items: center;
         }
 
@@ -160,7 +184,7 @@
 
         @media (min-width: 768px) {
             .slide-inner.split {
-                grid-template-columns: 1.05fr 0.95fr;
+                grid-template-columns: 1fr 1.05fr;
             }
             .slide-inner.split.reverse .media-frame {
                 order: -1;
@@ -169,15 +193,15 @@
 
         /* Typography */
         .index-num {
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             letter-spacing: 0.24em;
             color: var(--muted);
             text-transform: uppercase;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .headline {
-            font-size: clamp(2rem, 6.2vw, 4.4rem);
+            font-size: clamp(1.85rem, 5.8vw, 4.2rem);
             font-weight: 700;
             line-height: 0.98;
             letter-spacing: -0.03em;
@@ -186,25 +210,26 @@
         }
 
         .caption {
-            margin-top: clamp(12px, 2.5vw, 20px);
-            font-size: clamp(0.9rem, 2.2vw, 1.05rem);
-            line-height: 1.6;
+            margin-top: clamp(10px, 2vw, 18px);
+            font-size: clamp(0.88rem, 2.2vw, 1.02rem);
+            line-height: 1.55;
             color: var(--muted);
-            max-width: 480px;
+            max-width: 460px;
         }
 
         /* Timer Grid */
         .timer-grid {
-            margin-top: clamp(24px, 4vh, 36px);
+            margin-top: clamp(22px, 4vh, 36px);
             width: 100%;
             max-width: 560px;
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             border: 1px solid var(--border);
+            background: var(--surface);
         }
 
         .timer-cell {
-            padding: clamp(14px, 3vw, 24px) 8px;
+            padding: clamp(14px, 3vw, 24px) 6px;
             border-right: 1px solid var(--border);
             display: flex;
             flex-direction: column;
@@ -217,7 +242,7 @@
         }
 
         .timer-val {
-            font-size: clamp(1.4rem, 5vw, 2.4rem);
+            font-size: clamp(1.35rem, 5vw, 2.4rem);
             font-weight: 700;
             font-variant-numeric: tabular-nums;
             letter-spacing: -0.02em;
@@ -225,45 +250,43 @@
         }
 
         .timer-key {
-            font-size: clamp(0.6rem, 1.8vw, 0.7rem);
+            font-size: clamp(0.58rem, 1.8vw, 0.68rem);
             letter-spacing: 0.2em;
             text-transform: uppercase;
             color: var(--muted);
         }
 
-        /* Media Frame (Studio Photo Slot) */
+        /* Media Frame (Zero-Crop Studio Matte) */
         .media-frame {
             width: 100%;
-            aspect-ratio: 4 / 3;
-            max-height: 50svh;
             background: var(--surface);
             border: 1px solid var(--border);
-            overflow: hidden;
-            position: relative;
+            padding: clamp(8px, 1.8vw, 14px);
             display: flex;
             align-items: center;
             justify-content: center;
-        }
-
-        @media (min-width: 768px) {
-            .media-frame {
-                aspect-ratio: 4 / 5;
-                max-height: 68svh;
-            }
+            overflow: hidden;
+            position: relative;
         }
 
         .media-frame img {
             width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 20%;
+            height: auto;
+            max-height: 46svh;
+            object-fit: contain;
             display: block;
-            filter: contrast(1.04) saturate(0.94);
-            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            filter: contrast(1.03) saturate(0.96);
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @media (min-width: 768px) {
+            .media-frame img {
+                max-height: 68svh;
+            }
         }
 
         .media-frame:hover img {
-            transform: scale(1.03);
+            transform: scale(1.02);
         }
 
         .media-placeholder {
@@ -272,14 +295,14 @@
             text-transform: uppercase;
             color: var(--muted);
             text-align: center;
-            padding: 16px;
+            padding: 40px 16px;
         }
 
         /* Reveal Animation on Snap */
         .reveal {
             opacity: 0;
-            transform: translateY(18px);
-            transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateY(16px);
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .slide.active .reveal {
@@ -288,20 +311,20 @@
         }
 
         .slide.active .reveal.delay-1 {
-            transition-delay: 0.12s;
+            transition-delay: 0.1s;
         }
 
         .slide.active .reveal.delay-2 {
-            transition-delay: 0.24s;
+            transition-delay: 0.2s;
         }
 
         /* Scroll Cue */
         .scroll-hint {
             position: absolute;
-            bottom: 20px;
+            bottom: 18px;
             left: 50%;
             transform: translateX(-50%);
-            font-size: 0.65rem;
+            font-size: 0.62rem;
             letter-spacing: 0.25em;
             text-transform: uppercase;
             color: var(--muted);
@@ -315,12 +338,12 @@
 
         /* CTA Button */
         .btn-wa {
-            margin-top: clamp(24px, 4vh, 36px);
+            margin-top: clamp(22px, 4vh, 34px);
             background: transparent;
             color: var(--text);
             border: 1px solid var(--text);
             padding: 14px 32px;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 600;
             letter-spacing: 0.18em;
             text-transform: uppercase;
@@ -336,7 +359,7 @@
 </head>
 
 <body>
-    <audio id="mySong" src="./lagu.mp3" loop></audio>
+    <audio id="mySong" src="./her.mp3" loop></audio>
 
     <!-- Opening Gate -->
     <div id="opening">
@@ -347,7 +370,10 @@
     <!-- Minimal Fixed Header -->
     <div class="studio-bar">
         <span><i class="live-dot"></i>Time Archive</span>
-        <span id="slide-counter">01 / 06</span>
+        <div class="studio-bar-right">
+            <button class="audio-btn" id="audio-toggle" onclick="toggleAudio()">Sound On</button>
+            <span id="slide-counter">01 / 06</span>
+        </div>
     </div>
 
     <!-- Snap Scroll Viewport -->
@@ -490,11 +516,27 @@
 
         slides.forEach((s) => observer.observe(s));
 
+        const song = document.getElementById('mySong');
+        const audioBtn = document.getElementById('audio-toggle');
+
         function openArchive() {
-            const song = document.getElementById('mySong');
-            song.play().catch(() => {});
+            song.play().then(() => {
+                audioBtn.textContent = 'Sound On';
+            }).catch(() => {
+                audioBtn.textContent = 'Sound Off';
+            });
             document.getElementById('opening').classList.add('hide');
             slides[0].classList.add('active');
+        }
+
+        function toggleAudio() {
+            if (song.paused) {
+                song.play();
+                audioBtn.textContent = 'Sound On';
+            } else {
+                song.pause();
+                audioBtn.textContent = 'Sound Off';
+            }
         }
 
         function balasWA() {
